@@ -47,7 +47,8 @@ export function sslOptionsFor(url: string | undefined) {
 
   let host = "";
   try {
-    host = new URL(url).hostname;
+    // O WHATWG URL devolve o IPv6 com colchetes ("[::1]"); tiramos para comparar.
+    host = new URL(url).hostname.replace(/^\[(.*)\]$/, "$1");
   } catch {
     return undefined;
   }
